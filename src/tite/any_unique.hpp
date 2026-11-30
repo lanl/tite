@@ -181,10 +181,12 @@ public:
 
   TITE_HOST_DEVICE_FUNCTION
   ~any_unique() {
+#if ! TITE_DEVICE_COMPILE()
     if (impl_ != nullptr) {
       auto deallocateFn = special_vtable_->template fn<detail::deallocate_cpo>();
       deallocateFn(detail::deallocate_cpo{}, impl_);
     }
+#endif
   }
 
 public:
